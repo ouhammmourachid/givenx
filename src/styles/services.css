@@ -1,0 +1,175 @@
+/* The services page. */
+.service-jump {
+  padding-block: 0 40px;
+}
+
+.service-jump .shell {
+  display: grid;
+  gap: var(--gap);
+}
+
+.service-jump .shell > div {
+  position: relative;
+  background: #fff;
+  border: 1.5px solid var(--edge);
+  border-radius: 18px;
+  padding: 18px 20px 12px;
+}
+
+.service-jump .join {
+  top: 24px;
+}
+
+.service-jump .phase {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 4px;
+}
+
+.service-jump a {
+  display: block;
+  padding: 8px 0;
+}
+
+.service-jump strong {
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.service-columns {
+  display: grid;
+  gap: 22px;
+}
+
+.service {
+  background: #fff;
+  border: 1.5px solid var(--edge);
+  border-radius: 18px;
+  padding: 22px 20px;
+  scroll-margin-top: 96px;
+}
+
+.service + .service {
+  margin-top: 8px;
+}
+
+.service h3 {
+  font-size: 25px;
+  line-height: 1.18;
+}
+
+.service-summary {
+  margin-top: 10px;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.service-when {
+  margin-top: 14px;
+}
+
+.service-when .small-label {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.service-foot {
+  display: grid;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.service-links {
+  display: grid;
+  gap: 16px;
+}
+
+.service-tools {
+  font-family: var(--font-head);
+  font-size: 19px;
+  color: var(--ink);
+}
+
+@media (max-width: 719px) {
+  .service-jump {
+    display: none;
+  }
+
+  .service {
+    padding-block: 12px;
+  }
+
+  .service.is-open {
+    padding-bottom: 22px;
+  }
+
+  .service h3 {
+    font-size: 22px;
+  }
+
+  .service-summary {
+    margin-top: 4px;
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 720px) {
+  .service-jump .shell {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .service-columns {
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 28px 32px;
+  }
+
+  .service {
+    padding: 30px 28px;
+  }
+
+  .service + .service {
+    margin-top: 14px;
+  }
+
+  .service h3 {
+    font-size: 27px;
+  }
+
+  .service-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+  }
+
+  .service-foot > .arrow-link {
+    flex: none;
+  }
+
+  .service-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 56px;
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 1080px) {
+  .service-jump {
+    padding-block: 0 84px;
+  }
+
+  .service-columns {
+    grid-template-columns: 4fr 4fr 4fr;
+    gap: 40px;
+  }
+
+  .service {
+    padding: 36px;
+  }
+
+  .service-foot {
+    margin-top: 28px;
+  }
+}

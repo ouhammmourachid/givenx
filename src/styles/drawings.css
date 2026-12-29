@@ -1,0 +1,154 @@
+/* The drawings: a card out of its place, the sign of each solution, the six steps, the joined activities. */
+.loose-card {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  overflow: visible;
+}
+
+.loose-card .loose-card-piece {
+  transform: var(--t);
+  transform-origin: 24px 24px;
+  transition: transform 0.6s var(--ease);
+}
+
+.glyph {
+  transition: transform 0.6s var(--ease);
+}
+
+a:hover > .glyph {
+  transform: scale(1.06);
+}
+
+.step-drawing {
+  width: 100%;
+  height: auto;
+}
+
+[dir="rtl"] .step-drawing {
+  transform: scaleX(-1);
+}
+
+.step-card .step-drawing {
+  max-width: 190px;
+  margin-inline: auto;
+}
+
+.piece {
+  transition: transform 1.2s var(--ease);
+}
+
+.assembles:not(.is-assembled) .piece {
+  transform: var(--t);
+}
+
+.piece-arrow {
+  transition: opacity 0.6s ease 0.9s;
+}
+
+.assembles:not(.is-assembled) .piece-arrow {
+  opacity: 0;
+}
+
+.connection {
+  width: 100%;
+  max-width: 400px;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.connection text {
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.connection .connection-center {
+  font-family: var(--font-head);
+  font-weight: 500;
+}
+
+.tick {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+.tick-list .tick,
+.receive .tick {
+  margin-top: 1px;
+}
+
+.loose-glyph {
+  width: 112px;
+  height: auto;
+  flex: none;
+}
+
+.card-band {
+  overflow: hidden;
+}
+
+.card-band-drawing {
+  width: 100%;
+  height: 150px;
+}
+
+[dir="rtl"] .card-band-drawing {
+  transform: scaleX(-1);
+}
+
+@media (min-width: 720px) {
+  .connection {
+    max-width: 430px;
+  }
+
+  .line-list .loose-card {
+    width: 40px;
+    height: 40px;
+  }
+
+  .loose-glyph {
+    width: 150px;
+  }
+
+  .step-card .step-drawing {
+    max-width: 210px;
+  }
+
+  .card-band-drawing {
+    height: 200px;
+  }
+}
+
+@media (min-width: 1080px) {
+  .loose-glyph {
+    width: 230px;
+    margin: 26px 0 0 -10px;
+  }
+
+  [dir="rtl"] .loose-glyph {
+    margin: 26px -10px 0 0;
+  }
+
+  .card-band-drawing {
+    height: 250px;
+  }
+}
+
+/* Without scripts, every drawing stands assembled and every fold is open. */
+@media (scripting: none) {
+  .assembles .piece,
+  .hero-cards .card-piece {
+    transform: none !important;
+  }
+
+  .assembles .piece-arrow,
+  .hero-cards .hero-arrow {
+    opacity: 1 !important;
+  }
+
+  .fold .fold-body {
+    display: block !important;
+  }
+}

@@ -1,78 +1,77 @@
 import Link from "next/link";
-import { brand, services } from "@/content/site";
+import { getContent } from "@/content";
+import { industrySlugs, serviceSlugs, solutionGroups } from "@/content/site";
+import { to } from "@/lib/links";
+import HashLink from "./HashLink";
+import { MailIcon, PinIcon } from "./icons";
 import Logo from "./Logo";
-import { ButtonLink } from "./ui";
+import { MailLink } from "./ui";
 
-const company = [
-  { label: "About us", href: "/about" },
-  { label: "Success stories", href: "/success-stories" },
-  { label: "Insights", href: "/insights" },
-  { label: "Events", href: "/events" },
-  { label: "Careers", href: "/careers" },
-];
-
-export default function Footer() {
+export default async function Footer() {
+  const { lang, t } = await getContent();
+  const columns = [
+    { title: t.ui.solutions, items: solutionGroups.flat().map((slug) => ({ path: `/solutions/${slug}`, name: t.solutions[slug].name })) },
+    { title: t.ui.services, items: serviceSlugs.map((slug) => ({ path: `/services#${slug}`, name: t.services[slug].name })) },
+    { title: t.ui.industries, items: industrySlugs.map((slug) => ({ path: `/industries/${slug}`, name: t.industries[slug].name })) },
+  ];
   return (
-    <footer className="on-dark relative overflow-hidden bg-midnight text-white">
-      <div className="shell border-b border-white/10 py-20 md:py-28">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <h2 className="display t-1 lg:col-span-8">Have a problem worth engineering?</h2>
-          <div className="lg:col-span-4 lg:justify-self-end">
-            <p className="lede mb-6 max-w-sm">Tell us what you are trying to change. An engineer replies within two working days.</p>
-            <ButtonLink href="/contact">Talk to an engineer</ButtonLink>
+    <footer className="site-footer">
+      <div className="shell footer-main">
+        <div className="footer-brand">
+          <div>
+            <Link href={to(lang)} aria-label={`GivenX, ${t.ui.home}`}>
+              <Logo variant="light" />
+            </Link>
           </div>
+          <div>
+            <p>{t.ui.position}</p>
+            <p className="footer-group">{t.ui.group}</p>
+          </div>
+          <ul className="footer-contact">
+            <li>
+              <MailIcon />
+              <MailLink />
+            </li>
+            <li>
+              <PinIcon />
+              <span>{t.ui.city}</span>
+            </li>
+          </ul>
         </div>
-      </div>
-
-      <div className="shell grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <Logo variant="light" height={52} />
-          <p className="mt-6 max-w-xs text-[15px] text-white/60">{brand.tagline}. AI, cloud and data engineering for organisations that want change to stick.</p>
+        <div className="footer-columns">
+          {columns.map((column) => (
+            <div key={column.title} className="footer-column">
+              <p className="group-title">{column.title}</p>
+              <ul>
+                {column.items.map((item) => (
+                  <li key={item.path}>
+                    <HashLink href={to(lang, item.path)}>{item.name}</HashLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        <div className="lg:col-span-4">
-          <p className="mb-4 text-sm text-sky">Services</p>
-          <ul className="grid grid-cols-1 gap-2 text-[15px] sm:grid-cols-2">
-            {services.map((s) => (
-              <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="link-line text-white/80 hover:text-white">
-                  {s.name}
-                </Link>
+        <div className="footer-end">
+          <ul>
+            {/* on a computer these three have a column of their own above */}
+            {(["solutions", "services", "industries"] as const).map((page) => (
+              <li key={page} className="desktop-elsewhere">
+                <Link href={to(lang, `/${page}`)}>{t.ui[page]}</Link>
+              </li>
+            ))}
+            {(["approach", "funding", "about", "contact"] as const).map((page) => (
+              <li key={page}>
+                <Link href={to(lang, `/${page}`)}>{t.ui[page]}</Link>
               </li>
             ))}
           </ul>
-        </div>
-        <div className="lg:col-span-2">
-          <p className="mb-4 text-sm text-sky">Company</p>
-          <ul className="space-y-2 text-[15px]">
-            {company.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="link-line text-white/80 hover:text-white">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="lg:col-span-2">
-          <p className="mb-4 text-sm text-sky">Contact</p>
-          <a href={`mailto:${brand.email}`} className="link-line text-[15px] text-white/80 hover:text-white">
-            {brand.email}
-          </a>
-          <p className="mt-2 text-[15px] text-white/60">Delivery hubs in 12 countries</p>
+          <p className="footer-legal">
+            <Link href={to(lang, "/legal")}>{t.ui.legal}</Link>
+            <Link href={to(lang, "/privacy")}>{t.ui.privacy}</Link>
+          </p>
         </div>
       </div>
-
-      <div className="shell flex flex-col gap-3 border-t border-white/10 py-6 text-sm text-white/50 sm:flex-row sm:items-center sm:justify-between">
-        <p>© 2026 {brand.name}</p>
-        <a href="#top" className="link-line hover:text-white">
-          Back to top
-        </a>
-      </div>
-
-      {/* oversized X from the logo, cropped by the footer edge */}
-      <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute -bottom-40 -right-24 h-[420px] w-[420px] text-cobalt opacity-25" fill="none" stroke="currentColor" strokeWidth="9">
-        <path d="M10 10 90 90M90 10 10 90" />
-      </svg>
     </footer>
   );
 }

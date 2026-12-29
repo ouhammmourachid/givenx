@@ -1,0 +1,53 @@
+/* The legal notice, the privacy page and the notice for a page that doesn't exist. */
+.legal {
+  padding-top: 0;
+}
+
+.legal .shell > dl > div,
+.legal .shell > div {
+  display: grid;
+  gap: 8px;
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.legal h2 {
+  font-size: 24px;
+}
+
+.legal dt {
+  font: 400 15px/1.4 var(--font-body);
+  color: var(--text);
+  margin: 0;
+}
+
+.legal dd {
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.legal p {
+  max-width: 44em;
+}
+
+.legal p + p {
+  margin-top: 10px;
+}
+
+.not-found .step-drawing {
+  width: 190px;
+  margin-bottom: 18px;
+}
+
+.not-found .lead {
+  margin-top: 14px;
+}
+
+@media (min-width: 1080px) {
+  .legal .shell > dl > div,
+  .legal .shell > div {
+    grid-template-columns: 4fr 8fr;
+    gap: 32px;
+    padding-block: 26px;
+  }
+}

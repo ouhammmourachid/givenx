@@ -1,0 +1,136 @@
+/* The approach page: one card for each step, joined down the page. */
+.approach-steps {
+  padding-top: 4px;
+}
+
+.approach-phase {
+  padding-block: 16px 12px;
+}
+
+.approach-group + .approach-group .approach-phase {
+  padding-top: 40px;
+}
+
+.approach-phase li a {
+  display: block;
+  padding: 4px 0;
+  color: var(--text);
+}
+
+.approach-phase li a:hover {
+  color: var(--ink);
+}
+
+.approach-steps ol li {
+  position: relative;
+  background: #fff;
+  border: 1.5px solid var(--edge);
+  border-radius: 18px;
+  padding: 14px 16px 16px 116px;
+  min-height: 112px;
+}
+
+[dir="rtl"] .approach-steps ol li {
+  padding: 14px 116px 16px 16px;
+}
+
+.approach-steps ol li + li {
+  margin-top: var(--gap);
+}
+
+.approach-steps .step-drawing {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 10px;
+  width: 96px;
+}
+
+.approach-steps h2 {
+  font-size: 23px;
+  margin-bottom: 4px;
+}
+
+.approach-steps .approach-text > p {
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+@media (min-width: 720px) {
+  .approach-steps ol li,
+  [dir="rtl"] .approach-steps ol li {
+    padding: 22px 28px;
+    padding-inline-start: 236px;
+    min-height: 184px;
+    display: flex;
+    align-items: center;
+  }
+
+  .approach-steps .step-drawing {
+    top: 16px;
+    inset-inline-start: 18px;
+    width: 190px;
+  }
+
+  .approach-steps h2 {
+    font-size: 28px;
+  }
+
+  .approach-steps .approach-text > p {
+    font-size: 17px;
+  }
+
+  .approach-steps .join.join-down {
+    inset-inline-start: 98px;
+  }
+}
+
+@media (min-width: 1080px) {
+  .approach-group {
+    display: grid;
+    grid-template-columns: 3fr 9fr;
+    gap: 32px;
+  }
+
+  .approach-group + .approach-group {
+    margin-top: var(--gap);
+  }
+
+  .approach-phase,
+  .approach-group + .approach-group .approach-phase {
+    padding-top: 22px;
+  }
+
+  .approach-steps ol li,
+  [dir="rtl"] .approach-steps ol li {
+    padding-inline-start: 272px;
+    min-height: 206px;
+  }
+
+  .approach-steps .step-drawing {
+    top: 18px;
+    inset-inline-start: 24px;
+    width: 214px;
+  }
+
+  .approach-steps .join.join-down {
+    inset-inline-start: 116px;
+  }
+
+  .approach-body {
+    width: 100%;
+  }
+
+  .approach-text {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 0 36px;
+  }
+
+  .approach-steps h2 {
+    margin-bottom: 8px;
+  }
+
+  .approach-steps .receive {
+    margin: 0;
+  }
+}

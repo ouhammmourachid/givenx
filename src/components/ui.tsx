@@ -1,109 +1,113 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
-import Art from "./Art";
+import { Fragment, type ReactNode } from "react";
+import { getContent } from "@/content";
+import { brand } from "@/content/site";
+import { to } from "@/lib/links";
+import { Plus, RoundArrow, SmallArrow } from "./icons";
 
-export function XMark({ className = "btn-x", strokeWidth = 1.8 }: { className?: string; strokeWidth?: number }) {
+export function ButtonLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
   return (
-    <svg viewBox="0 0 10 10" className={className} aria-hidden fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="square">
-      <path d="M1 1 9 9M9 1 1 9" />
-    </svg>
-  );
-}
-
-export function ButtonLink({
-  href,
-  children,
-  variant = "primary",
-  className = "",
-}: {
-  href: string;
-  children: ReactNode;
-  variant?: "primary" | "ghost" | "light";
-  className?: string;
-}) {
-  return (
-    <Link href={href} className={`btn btn-${variant} ${className}`}>
+    <Link href={href} className={`btn ${className}`.trim()}>
       {children}
-      <XMark />
     </Link>
   );
 }
 
-/** Dark page header shared by every inner page. */
-export function PageHero({
-  kicker,
-  title,
-  intro,
-  art,
-  children,
-}: {
-  kicker?: ReactNode;
-  title: string;
-  intro?: string;
-  art?: number;
-  children?: ReactNode;
-}) {
+export function ArrowLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <section className="on-dark blueprint relative overflow-hidden bg-midnight pb-16 pt-36 text-white md:pb-24 md:pt-48">
-      <div className="shell relative grid gap-10 lg:grid-cols-12 lg:items-end">
-        <div className={art !== undefined ? "lg:col-span-7" : "lg:col-span-10"}>
-          {kicker && <div className="fade-in mb-6 text-sm text-sky">{kicker}</div>}
-          <h1 className="display t-1">
-            <span className="hero-line">
-              <span style={{ "--d": "80ms" } as React.CSSProperties}>{title}</span>
-            </span>
-          </h1>
-          {intro && (
-            <p className="lede measure fade-in mt-8" style={{ "--d": "450ms" } as React.CSSProperties}>
-              {intro}
-            </p>
-          )}
-          {children && (
-            <div className="fade-in mt-10" style={{ "--d": "600ms" } as React.CSSProperties}>
-              {children}
-            </div>
-          )}
-        </div>
-        {art !== undefined && (
-          <div className="fade-in lg:col-span-5" style={{ "--d": "300ms" } as React.CSSProperties}>
-            <Art seed={art} className="aspect-[4/3] w-full" />
-          </div>
-        )}
-      </div>
-    </section>
+    <Link href={href} className="arrow-link">
+      <span>{children}</span>
+      <RoundArrow />
+    </Link>
   );
 }
 
-/** Shown for an instant while a detail page resolves its URL params. */
-export function HeroFallback() {
-  return <div aria-hidden className="blueprint min-h-[70svh] bg-midnight" />;
+/** A name that opens a page. Its last word and the arrow stay on the same line. */
+export function LinkName({ children }: { children: string }) {
+  const cut = children.lastIndexOf(" ") + 1;
+  return (
+    <>
+      {children.slice(0, cut)}
+      <b className="keep-together">
+        {children.slice(cut)}
+        <SmallArrow />
+      </b>
+    </>
+  );
 }
 
-export function Breadcrumb({ items }: { items: { label: string; href?: string }[] }) {
+export function SectionHead({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-2">
-        {items.map((it, i) => (
-          <li key={it.label} className="flex items-center gap-2">
-            {it.href ? (
-              <Link href={it.href} className="link-line hover:text-white">
-                {it.label}
-              </Link>
-            ) : (
-              <span aria-current="page" className="text-white/60">
-                {it.label}
-              </span>
-            )}
-            {i < items.length - 1 && <span aria-hidden className="text-white/35">/</span>}
-          </li>
-        ))}
+    <div className="section-head">
+      <h2>{title}</h2>
+      {children}
+    </div>
+  );
+}
+
+/** The number in front of the title of a step. */
+export function StepNumber({ children }: { children: number }) {
+  return (
+    <>
+      <b className="step-number" aria-hidden>
+        {children}
+      </b>{" "}
+    </>
+  );
+}
+
+/** Tool names keep their own direction inside an Arabic sentence. */
+export function ToolNames({ names, rtl }: { names: string[]; rtl: boolean }) {
+  return names.map((name, i) => (
+    <Fragment key={name}>
+      {i > 0 && (rtl ? "، " : ", ")}
+      <bdi>{i === 0 ? <b>{name}</b> : name}</bdi>
+    </Fragment>
+  ));
+}
+
+/** Text with **strong** parts. */
+export function Emphasis({ children }: { children: string }) {
+  return children.split("**").map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));
+}
+
+export function Questions({ rows }: { rows: { question: string; answer: string }[] }) {
+  return (
+    <div>
+      {rows.map((row) => (
+        <details key={row.question}>
+          <summary>
+            {row.question}
+            <Plus />
+          </summary>
+          <p>{row.answer}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+export async function Breadcrumb({ parent, title }: { parent: { label: string; path: string }; title: string }) {
+  const { lang, t } = await getContent();
+  return (
+    <nav className="breadcrumb" aria-label={t.ui.breadcrumb}>
+      <ol>
+        <li>
+          <Link href={to(lang)}>{t.ui.home}</Link>
+        </li>
+        <li>
+          <Link href={to(lang, parent.path)}>{parent.label}</Link>
+        </li>
+        <li aria-current="page">{title}</li>
       </ol>
     </nav>
   );
 }
 
-export function formatDate(iso: string) {
-  const [y, m, d] = iso.split("-").map(Number);
-  const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  return `${d} ${months[m - 1]} ${y}`;
+export function MailLink() {
+  return (
+    <a href={`mailto:${brand.email}`}>
+      <bdi>{brand.email}</bdi>
+    </a>
+  );
 }
